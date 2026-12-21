@@ -102,14 +102,26 @@ h1 em {font-size:1.04em;letter-spacing:-.035em;color:var(--gold)}
 /* Projects */
 .showcase {overflow:clip;background:radial-gradient(ellipse 60% 33% at 84% 15%,#12352d66,transparent),radial-gradient(ellipse 64% 28% at 12% 43%,#1a39333d,transparent),radial-gradient(ellipse 50% 32% at 50% 90%,#173d3585,transparent)}
 .chapter {padding-block:clamp(64px,5.8vw,108px);position:relative}
-.reel,.clover {display:grid;grid-template-columns:36% 57%;align-items:center;justify-content:space-between}
+.clover {display:grid;align-items:center;justify-content:space-between}
+#infinite-time {position:absolute;top:0}
+.reel {padding-top:clamp(52px,4.5vw,82px)}
+.feature-heading {display:grid;grid-template-columns:1.15fr 1fr;gap:4vw;align-items:center;margin-bottom:clamp(28px,2.8vw,52px)}
+.feature-heading h2 {font-size:clamp(45px,5.25vw,84px);margin-top:.3em}
+.feature-heading h2 em {display:block;line-height:1.2;font-size:.55em;letter-spacing:-.012em;color:var(--gold);margin-top:.16em}
+.feature-heading .copy {max-width:51ch;justify-self:end}
+.feature-heading .copy>p:first-child {margin:0 0 1rem}
+.cinema {width:100%}
+.cinema .play {width:clamp(56px,6.8vw,104px)}
+.cinema .runtime {font-size:clamp(13px,1vw,17px)}
+@media(min-width:741px) and (max-width:960px) {
+  .intro .explore {display:none}
+}
 .copy {position:relative}
 .eyebrow {display:flex;align-items:center;gap:1.2rem;font-size:clamp(11px,.84vw,14px);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;line-height:1.35}
 .eyebrow span {font:400 20px/1 var(--serif);letter-spacing:-.05em;display:grid;place-items:center;position:relative;height:32px;width:32px;flex:none;margin-inline:5px}
 .eyebrow span::before,.eyebrow span::after {content:"";position:absolute;inset:0;transform:rotate(45deg);border:1px solid var(--rule)}
 .eyebrow span::after {inset:3px;border-color:#dfa95fa8}
 h2 {font-size:clamp(52px,4.9vw,80px);line-height:1;letter-spacing:-.036em;margin:.36em 0 0;-webkit-text-stroke:.3px}
-.subtitle {font:italic 400 clamp(24px,1.94vw,34px)/1.2 var(--serif);color:var(--gold);margin-top:6px}
 .copy>p:not(.eyebrow,.subtitle) {font-size:clamp(16px,1.12vw,19px);color:var(--soft);margin:1.2rem 0 1.5rem;line-height:1.7}
 .link {display:inline-flex;gap:.58rem;line-height:1.5;color:var(--gold);font-size:clamp(15px,1.05vw,17px);width:fit-content}
 .link small {color:var(--soft);font-size:.82em;letter-spacing:.015em;margin-left:.18rem}
@@ -184,7 +196,6 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
   .bar {gap:34px}
   nav {gap:23px}
   .github::before {left:-17px}
-  .reel {grid-template-columns:39% 55%}
   .clover {grid-template-columns:46% 48%}
   .scene {object-position:50% center}
   .hero::before {background:linear-gradient(90deg,#061411da 0%,#061411a3 35%,transparent 66%),linear-gradient(0deg,var(--ink),transparent 18%)}
@@ -209,7 +220,6 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
   .gilded,.explore {font-size:14px;gap:9px}
   .gilded {padding-inline:18px}
   .scene {object-position:46% center}
-  .reel {grid-template-columns:40% 55%}
   .clover {grid-template-columns:44% 50%}
   .chapter .actions {gap:16px}
   .choice {padding-left:1rem}
@@ -246,6 +256,13 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
   h2 {font-size:clamp(46px,9vw,58px)}
   .frame {padding:3px}
   .cinema .play {width:48px}
+  .feature-heading {display:contents}
+  .feature-heading h2 {font-size:clamp(39px,10.9vw,68px)}
+  .feature-heading .copy {order:3}
+  .feature-heading .copy>p:first-child {margin-top:0}
+  .intro .explore {display:none}
+  .intro .gilded {min-height:52px;font-size:15px;padding-inline:24px}
+  .reel {gap:24px}
   .runtime {font-size:12px;bottom:9px;right:9px}
   .clip .play {width:44px}
   figcaption {font-size:clamp(19px,4vw,24px)}
@@ -277,7 +294,7 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
   .brand {letter-spacing:-.05em}
   .intro .actions {gap:14px}
   .gilded,.explore {font-size:13px;gap:6px}
-  .gilded {padding-inline:14px}
+  .intro .gilded {padding-inline:16px;font-size:14px}
   .clover .actions {gap:12px}
   .answers button {padding:.4rem .8rem;font-size:14px}
 }
