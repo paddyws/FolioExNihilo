@@ -15,4 +15,10 @@ A 16-second scene from the Cowgirl encounter. “Cowtow… or I’ll turn you in
 [Download the Cowgirl clip](https://github.com/paddyws/Game-Narrative-Portfolio/releases/download/studio-showcase/Clovers-Great-Escape-Cowtow.mp4) · 1.46 MB<br>
 [Play Clover’s Great Escape](https://paddyws.github.io/Clovers-Great-Escape/)
 
-[View both videos on the release page](https://github.com/paddyws/Game-Narrative-Portfolio/releases/tag/studio-showcase)
+## Clover’s Great Escape — Two Endings
+
+“Is this free range?” A short branching dialogue sample: after the boss fight, Clover can stay to be milked or walk away. The same prompt leads to two different endings.
+
+[Read the dialogue and both branches](Clover-Writing-Sample.md)
+
+[View the videos on the release page](https://github.com/paddyws/Game-Narrative-Portfolio/releases/tag/studio-showcase)
