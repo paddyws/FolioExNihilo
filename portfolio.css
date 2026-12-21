@@ -62,11 +62,11 @@ nav a:is(:hover,[aria-current])::after {transform:scaleX(1)}
 @keyframes firefly {0%{transform:translate(0,0);opacity:0}35%{opacity:.95}70%{opacity:.4}100%{transform:translate(var(--drift),-80px);opacity:0}}
 .intro {padding:clamp(3rem,5.1vw,6rem) 0 clamp(4rem,6vw,7rem)}
 h1,h2,h3 {font-family:var(--serif);font-weight:400;text-wrap:balance}
-h1 {font-size:clamp(65px,6.65vw,108px);line-height:.96;letter-spacing:-.042em;text-shadow:0 3px 24px #02110fc4;-webkit-text-stroke:.55px}
-h1 em {font-size:1.14em;letter-spacing:-.04em;color:var(--gold)}
-.flourish {color:var(--gold);width:1.45em;height:.34em;vertical-align:middle;margin-left:.32em;transform:scaleX(-1)}
-.intro p {display:flex;align-items:center;gap:clamp(9px,1.1vw,18px);font-size:clamp(16px,1.28vw,21px);letter-spacing:.012em;margin:clamp(18px,1.85vw,32px) 0 clamp(30px,2.6vw,44px);color:#f3f1e5;text-shadow:0 2px 8px #000}
-.intro p .icon {color:var(--gold);width:.75em;height:.75em}
+.kicker {display:flex;align-items:center;gap:14px;color:var(--gold);font-weight:700;font-size:clamp(11px,.86vw,14px);line-height:1.4;text-transform:uppercase;letter-spacing:.21em;text-shadow:0 1px 6px var(--ink);margin-bottom:clamp(16px,1.6vw,26px)}
+.kicker svg {width:6em;height:1.6em;flex:none}
+h1 {font-size:clamp(69px,7.45vw,121px);line-height:1.04;letter-spacing:-.04em;text-shadow:0 3px 24px #02110fc4;-webkit-text-stroke:.55px;white-space:nowrap}
+h1 em {font-size:1.04em;letter-spacing:-.035em;color:var(--gold)}
+.welcome {font-size:clamp(16px,1.33vw,21px);line-height:1.52;letter-spacing:.005em;margin:clamp(18px,1.7vw,28px) 0 clamp(30px,2.6vw,44px);color:#f3f1e5;text-shadow:0 2px 8px #000}
 .actions {gap:clamp(22px,2.4vw,44px);flex-wrap:wrap}
 .gilded,.outline,.explore {gap:.75rem;font-size:clamp(15px,1.1vw,18px);line-height:1.2;justify-content:center}
 .gilded,.outline {position:relative;min-height:clamp(52px,3.95vw,64px);padding:0 clamp(22px,2vw,36px);font-weight:700}
@@ -202,8 +202,9 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
   .enhanced nav,html:not(.enhanced) nav,html:not(.enhanced) #menu {display:none}
   .enhanced nav.open {display:flex}
   .hero {min-height:434px}
-  h1 {font-size:clamp(54px,7vw,66px)}
-  .intro p {font-size:15px;gap:8px}
+  h1 {font-size:clamp(58px,7.65vw,72px)}
+  .welcome {font-size:15px;max-width:45vw}
+  .kicker {font-size:10px;gap:10px}
   .intro .actions {gap:18px}
   .gilded,.explore {font-size:14px;gap:9px}
   .gilded {padding-inline:18px}
@@ -229,11 +230,12 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
   .scene {height:clamp(330px,76vw,460px);object-position:83% 0}
   .hero::before {height:clamp(330px,76vw,460px);background:linear-gradient(0deg,var(--ink) 0%,rgb(7 18 16 / .82) 14%,transparent 50%)}
   .intro {padding:clamp(245px,55vw,336px) 0 54px;text-align:center}
-  h1 {font-size:clamp(44px,12.5vw,78px);line-height:.99;text-shadow:0 1px 14px #08100e;-webkit-text-stroke:.42px;white-space:nowrap}
-  h1 em {font-size:1.15em}
-  .flourish {display:none}
-  .intro p,.intro .actions {justify-content:center}
-  .intro p {font-size:clamp(13px,3.55vw,17px);gap:clamp(5px,1.8vw,10px);margin:17px 0 24px}
+  h1 {font-size:clamp(46px,15vw,88px);line-height:1.07;-webkit-text-stroke:.42px}
+  .kicker,.intro .actions {justify-content:center}
+  .kicker {font-size:clamp(10px,2.6vw,12px);margin-bottom:10px}
+  .kicker svg {width:3.8em}
+  .kicker::after {content:"";width:3.8em;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .welcome {font-size:clamp(15px,4vw,18px);margin:15px auto 24px;max-width:32ch;text-wrap:balance}
   .intro .actions {gap:clamp(14px,6vw,32px)}
   .gilded {min-height:49px}
   .gilded span {padding-left:10px;margin-left:0}
@@ -270,8 +272,8 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
 }
 @media(max-width:370px) {
   .wrap {width:90%}
-  .intro p {font-size:12px;gap:5px}
-  h1 {font-size:12.65vw}
+  .kicker {font-size:9px;gap:6px}
+  h1 {font-size:15vw}
   .brand {letter-spacing:-.05em}
   .intro .actions {gap:14px}
   .gilded,.explore {font-size:13px;gap:6px}

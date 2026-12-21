@@ -1,4 +1,6 @@
-# Game Narrative Portfolio
+# FolioExNihilo
+
+Welcome! Feel free to browse some of my work :D
 
 **Patrick Wadsack-Stewart** · Game narrative, music, branching dialogue, and card design
 
