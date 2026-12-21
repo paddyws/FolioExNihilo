@@ -4,7 +4,7 @@ Welcome! Feel free to browse some of my work :D
 
 **Patrick Wadsack-Stewart** · Game narrative, music, card design, and branching dialogue
 
-[![An antlered figure overlooking a moonlit valley. Open the interactive portfolio.](moonrise.webp)](https://paddyws.github.io/FolioExNihilo/)
+[![An emerald face crowned with antlers and golden animal figures. Open the interactive portfolio.](antlers.webp)](https://paddyws.github.io/FolioExNihilo/)
 
 **[Open the interactive portfolio](https://paddyws.github.io/FolioExNihilo/)** · [Raleigh Afterdark](https://paddyws.github.io/FolioExNihilo/#raleigh-afterdark) · [Headhunters](https://paddyws.github.io/FolioExNihilo/#headhunters) · [Clover’s Great Escape](https://paddyws.github.io/FolioExNihilo/#clover)
 
