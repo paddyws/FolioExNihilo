@@ -1,5 +1,17 @@
 # Clover’s Great Escape: The Cowgirl Encounter
 
+## Featured scene: The Mystic Cow
+
+A purple cow approaches Clover. After the boss fight’s cornbread threat, the scene shifts to a quiet, strange welcome.
+
+> I’ve been waiting a long time for you,  
+> Longer than I can remember...  
+>  
+> Moo.
+
+When the player continues, the Mystic Cow interrupts herself with a bit about a beautiful eyelash. The next beat turns sincere: she tells Clover that others have made this journey, but Clover is one of a kind. She offers a gift: a 44-leaf clover.
+
+
 *Branching dialogue sample · Patrick Wadsack-Stewart*
 
 Clover has reached greener pastures. She isn’t convinced they’re any safer.
