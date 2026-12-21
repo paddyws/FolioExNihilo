@@ -306,13 +306,24 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
 
 @media(min-width:741px) {
   .hero::before {mask-image:linear-gradient(black 56%,transparent 82%)}
-  .scene {object-position:18% 88%}
+  .scene {object-position:18% 30%}
 }
 @media(max-width:740px) {
   .intro {padding-bottom:0}
-  .hero::after {
-    content:"";display:block;height:36vw;
-    background:url(mural.webp) left bottom / 213% auto no-repeat;
-    mask-image:linear-gradient(transparent,#000 32%,#000 90%,transparent);
-  }
+  .hero {display:flex;flex-direction:column}
+  .dance {order:1;width:100%;margin-top:4px}
 }
+@media(min-width:741px) {
+  .dance {position:absolute;left:2%;bottom:0;width:42%;z-index:0}
+  .intro {position:relative;pointer-events:none}
+  .intro > * {pointer-events:auto}
+}
+.dance {isolation:isolate}
+@media(max-width:740px) {.dance {position:relative}}
+.dance canvas {display:block;width:100%;height:auto;background:url(dance.webp) center/contain no-repeat;mask-image:linear-gradient(90deg,transparent,black 4% 92%,transparent),linear-gradient(transparent,black 16% 94%,transparent);mask-composite:intersect}
+.dance.ready canvas {background:none}
+.dance button {position:absolute;left:1%;top:10%;border:1px solid #ecc78655;background:#071210bf;color:var(--gold);width:32px;height:32px;border-radius:50%;font:14px Arial;opacity:.65}
+.dance button:is(:hover,:focus-visible) {opacity:1}
+canvas.scene {pointer-events:none}
+.hero.still .embers {display:none}
+.dance.ready canvas {filter:brightness(1.32)}
