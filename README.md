@@ -1,6 +1,8 @@
 # Game Narrative Portfolio
 
-**Patrick Wadsack-Stewart** · Selected game narrative and music samples
+**Patrick Wadsack-Stewart** · Selected game narrative, music, dialogue, and card design
+
+[Open the video and card showcase](https://paddyws.github.io/Clovers-Great-Escape/portfolio/)
 
 ## Latter-Day Survivors — Infinite Time
 
@@ -20,5 +22,11 @@ A 16-second scene from the Cowgirl encounter. “Cowtow… or I’ll turn you in
 “Is this free range?” A short branching dialogue sample: after the boss fight, Clover can stay to be milked or walk away. The same prompt leads to two different endings.
 
 [Read the dialogue and both branches](Clover-Writing-Sample.md)
+
+## Headhunters — Shamanic Cardgame
+
+Featured cards: [Cetus, the Ocean Wizard](cards/cetus.svg), [Shaman’s Staff](cards/shamans-staff.svg), [Cold Salmon](cards/cold-salmon.svg), and [Gold Rush](cards/gold-rush.svg).
+
+[Browse all 311 card designs](https://paddyws.github.io/Clovers-Great-Escape/Headhunters/#collection)
 
 [View the videos on the release page](https://github.com/paddyws/Game-Narrative-Portfolio/releases/tag/studio-showcase)
