@@ -49,9 +49,9 @@ nav a:is(:hover,[aria-current])::after {transform:scaleX(1)}
 #menu {display:none}
 
 /* Panorama */
-.hero {position:relative;isolation:isolate;display:grid;align-items:center;min-height:max(480px,44vw);background:#071210}
+.hero {position:relative;isolation:isolate;display:grid;align-items:center;min-height:max(480px,48vw);background:#071210}
 .scene,.hero::before,.embers {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.scene {object-fit:cover;object-position:58% 30%}
+.scene {object-fit:cover;object-position:30% 88%}
 .hero::before {
   content:"";z-index:-1;
   background:linear-gradient(90deg,#04100d70 0%,#04100db8 34%,#04100d87 43%,transparent 59%),
@@ -60,7 +60,7 @@ nav a:is(:hover,[aria-current])::after {transform:scaleX(1)}
 .embers {z-index:-1;overflow:hidden;pointer-events:none}
 .embers i {position:absolute;border-radius:50%;aspect-ratio:1;background:#ffe4a2;box-shadow:0 0 6px 1px #ffa42b99;animation:firefly 7s infinite ease-in-out;opacity:0}
 @keyframes firefly {0%{transform:translate(0,0);opacity:0}35%{opacity:.95}70%{opacity:.4}100%{transform:translate(var(--drift),-80px);opacity:0}}
-.intro {padding:clamp(3rem,5.1vw,6rem) 0 clamp(4rem,6vw,7rem)}
+.intro {padding:clamp(3rem,5.1vw,6rem) 0 14vw}
 h1,h2,h3 {font-family:var(--serif);font-weight:400;text-wrap:balance}
 .kicker {display:flex;align-items:center;gap:14px;color:var(--gold);font-weight:700;font-size:clamp(11px,.86vw,14px);line-height:1.4;text-transform:uppercase;letter-spacing:.21em;text-shadow:0 1px 6px var(--ink);margin-bottom:clamp(16px,1.6vw,26px)}
 .kicker svg {width:6em;height:1.6em;flex:none}
@@ -197,7 +197,7 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
   nav {gap:23px}
   .github::before {left:-17px}
   .clover {grid-template-columns:46% 48%}
-  .scene {object-position:50% center}
+  .scene {object-position:30% 88%}
   .hero::before {background:linear-gradient(90deg,#061411da 0%,#061411a3 35%,transparent 66%),linear-gradient(0deg,var(--ink),transparent 18%)}
 }
 @media(max-width:950px) {
@@ -302,4 +302,17 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
   :root {scroll-behavior:auto}
   *,*::before,*::after {animation:none!important;transition:none!important}
   .embers {display:none}
+}
+
+@media(min-width:741px) {
+  .hero::before {mask-image:linear-gradient(black 56%,transparent 82%)}
+  .scene {object-position:18% 88%}
+}
+@media(max-width:740px) {
+  .intro {padding-bottom:0}
+  .hero::after {
+    content:"";display:block;height:36vw;
+    background:url(mural.webp) left bottom / 213% auto no-repeat;
+    mask-image:linear-gradient(transparent,#000 32%,#000 90%,transparent);
+  }
 }
