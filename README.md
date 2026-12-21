@@ -2,9 +2,9 @@
 
 **Patrick Wadsack-Stewart** · Game narrative, music, branching dialogue, and card design
 
-[![An antlered figure overlooking a moonlit valley. Open the interactive portfolio.](moonrise.webp)](https://paddyws.github.io/Clovers-Great-Escape/portfolio/)
+[![An antlered figure overlooking a moonlit valley. Open the interactive portfolio.](moonrise.webp)](https://paddyws.github.io/Game-Narrative-Portfolio/)
 
-**[Open the interactive portfolio](https://paddyws.github.io/Clovers-Great-Escape/portfolio/)** · [Watch the reel](https://paddyws.github.io/Clovers-Great-Escape/portfolio/#infinite-time) · [Choose Clover’s ending](https://paddyws.github.io/Clovers-Great-Escape/portfolio/#clover) · [Explore Headhunters](https://paddyws.github.io/Clovers-Great-Escape/portfolio/#headhunters)
+**[Open the interactive portfolio](https://paddyws.github.io/Game-Narrative-Portfolio/)** · [Watch the reel](https://paddyws.github.io/Game-Narrative-Portfolio/#infinite-time) · [Choose Clover’s ending](https://paddyws.github.io/Game-Narrative-Portfolio/#clover) · [Explore Headhunters](https://paddyws.github.io/Game-Narrative-Portfolio/#headhunters)
 
 ## I · Latter-Day Survivors — Infinite Time
 
@@ -16,7 +16,7 @@
 
 **Cowtow** · “Cowtow… or I’ll turn you into cornbread.” The Cowgirl’s threat gives way to a boss fight. [Download the 16-second clip](https://github.com/paddyws/Game-Narrative-Portfolio/releases/download/studio-showcase/Clovers-Great-Escape-Cowtow.mp4) · 1.46 MB
 
-**The Mystic Cow** · A stranger has been waiting for Clover longer than she can remember. She brings a 44-leaf clover. [Watch the remastered scene](https://paddyws.github.io/Clovers-Great-Escape/portfolio/mystic-cow-remastered.mp4) · 0:32
+**The Mystic Cow** · A stranger has been waiting for Clover longer than she can remember. She brings a 44-leaf clover. [Watch the remastered scene](https://paddyws.github.io/Game-Narrative-Portfolio/mystic-cow-remastered.mp4) · 0:32
 
 **Two endings** · After the fight, Clover can stay to be milked or walk away. The player chooses between “Mooooo” and “Noooooo.”
 
@@ -24,7 +24,7 @@
 
 ## III · Headhunters — Shamanic Cardgame
 
-[Browse all 311 card designs](https://paddyws.github.io/Clovers-Great-Escape/Headhunters/#collection) · 69 heroes, 132 items, and 110 spells
+[Browse all 311 card designs](https://paddyws.github.io/Game-Narrative-Portfolio/Headhunters/#collection) · 69 heroes, 132 items, and 110 spells
 
 [Cetus, the Ocean Wizard](cards/cetus.svg) · [Shaman’s Staff](cards/shamans-staff.svg) · [Cold Salmon](cards/cold-salmon.svg) · [Gold Rush](cards/gold-rush.svg)
 
