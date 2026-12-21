@@ -26,7 +26,7 @@ Welcome! Feel free to browse some of my work :D
 
 **Cowtow** · “Cowtow… or I’ll turn you into cornbread.” The Cowgirl’s threat gives way to a boss fight. [Download the 16-second clip](https://github.com/paddyws/Game-Narrative-Portfolio/releases/download/studio-showcase/Clovers-Great-Escape-Cowtow.mp4) · 1.46 MB
 
-**The Mystic Cow** · A stranger has been waiting for Clover longer than she can remember. She brings a 44-leaf clover. [Watch the remastered scene](https://paddyws.github.io/Game-Narrative-Portfolio/mystic-cow-remastered.mp4) · 0:32
+**The Mystic Cow** · A stranger has been waiting for Clover longer than she can remember. She brings a 44-leaf clover. [Watch the remastered scene](https://paddyws.github.io/Game-Narrative-Portfolio/mystic-cow-remastered.mp4?v=steady60) · 0:32
 
 **Two endings** · After the fight, Clover can stay to be milked or walk away. The player chooses between “Mooooo” and “Noooooo.”
 
