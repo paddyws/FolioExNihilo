@@ -66,6 +66,7 @@
       [[912,137,948,122,976,127,985,145,999,163,966,160,942,155,929,145,912,149],960,952,932,143]
     ];
     beasts.forEach(([poly,neck,front,back,line,d=1],i)=>{
+      const size=min(1,Math.abs(front-back)/65);
       // The stag dips its crown. The two grazers smell the rock.
       // A smaller animal leaps across the tine, then springs home.
       const travel=[23,30,9,6,29,58][i], height=[13,5,0,0,9,22][i];
@@ -88,7 +89,7 @@
         return [x,y,d*(fore?-1:1)*(height?.33:.12)*(reach-.45*plant)];
       };
       actor(wall,poly,[
-        [[front,line],body],[[neck,line-23*min(1,Math.abs(front-back)/65)],head],
+        [[front,line],body],[[neck,line-23*size],head],
         [[front,line],hoof(true)],[[back,line],hoof(false)]
       ],(x,y)=>{
         if((x-neck)*d>=0 && y<line || y<line-60*size)return 1;
@@ -229,5 +230,5 @@
     new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(hero);
     rock.dirty=gold.dirty=true;paint(rock,[]);paint(gold,[]);update();
   }
-  Promise.all([scene.decode(),frieze.decode()]).then(run).catch(()=>{strip.classList.remove('ready')});
+  Promise.all([scene.decode(),frieze.decode()]).then(run).catch(error=>{console.warn("Mural animation unavailable",error);strip.classList.remove('ready')});
 })();
