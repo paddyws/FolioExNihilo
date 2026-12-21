@@ -341,3 +341,4 @@ canvas.scene {pointer-events:none}
 @media(max-width:740px) {
   .welcome {max-width:39ch}
 }
+.votive {position:absolute;left:-2px;top:-2px;pointer-events:none;width:4px;height:4px;border-radius:50%;background:#fff8c9;box-shadow:0 0 4px 2px #ffcd58,0 0 13px 6px #eb962980;z-index:1}
