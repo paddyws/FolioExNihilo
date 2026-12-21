@@ -1,6 +1,10 @@
 # FolioExNihilo
 
-Welcome! Feel free to browse some of my work :D
+**Hey, Patrick here :D Welcome to my GitHub!**
+
+I’m a millennial living in Raleigh, North Carolina. Feel free to browse around! Here’s a peek at the board games, video games, and other worlds I’m building.
+
+*Until our tryst with destiny…*
 
 **Patrick Wadsack-Stewart** · Game narrative, music, card design, and branching dialogue
 

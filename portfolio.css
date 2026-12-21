@@ -327,3 +327,17 @@ dialog .link {font-size:14px;flex:none;padding:8px 0}
 canvas.scene {pointer-events:none}
 .hero.still .embers {display:none}
 .dance.ready canvas {filter:brightness(1.32)}
+
+.welcome p + p {margin-top:.55em}
+.welcome em {font:italic 1.35em/1.15 var(--serif);color:var(--gold)}
+@media(min-width:741px) {
+  .intro {padding-block:clamp(32px,3.5vw,74px) 15vw}
+  .welcome {max-width:min(42vw,630px);font-size:clamp(15px,1.18vw,19px);margin-block:1em 1.45em;text-wrap:pretty}
+}
+@media(min-width:741px) and (max-width:1150px) {
+  .scene {object-position:51% 30%}
+  .hero::before {mask-image:linear-gradient(black 70%,transparent 87%)}
+}
+@media(max-width:740px) {
+  .welcome {max-width:39ch}
+}
