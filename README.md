@@ -1,32 +1,33 @@
 # Game Narrative Portfolio
 
-**Patrick Wadsack-Stewart** · Selected game narrative, music, dialogue, and card design
+**Patrick Wadsack-Stewart** · Game narrative, music, branching dialogue, and card design
 
-[Open the video and card showcase](https://paddyws.github.io/Clovers-Great-Escape/portfolio/)
+[![An antlered figure overlooking a moonlit valley. Open the interactive portfolio.](moonrise.webp)](https://paddyws.github.io/Clovers-Great-Escape/portfolio/)
 
-## Latter-Day Survivors — Infinite Time
+**[Open the interactive portfolio](https://paddyws.github.io/Clovers-Great-Escape/portfolio/)** · [Watch the reel](https://paddyws.github.io/Clovers-Great-Escape/portfolio/#infinite-time) · [Choose Clover’s ending](https://paddyws.github.io/Clovers-Great-Escape/portfolio/#clover) · [Explore Headhunters](https://paddyws.github.io/Clovers-Great-Escape/portfolio/#headhunters)
 
-A 2:29 cinematic music reel using game scenes and songs. The Godhead, Ramses, the Terminators, and Eden each give the reel a different voice, from cosmic threats to questions about choice and eternity.
+## I · Latter-Day Survivors — Infinite Time
+
+“Your world belongs to me,” sings the Godhead. This 2:29 reel follows the game’s songs from the threats of Ramses and the Terminators to a conversation about eternity in the Garden of Eden.
 
 [Download the full-quality Infinite Time master](https://github.com/paddyws/Game-Narrative-Portfolio/releases/download/studio-showcase/Latter-Day-Survivors-Infinite-Time-Master.mp4) · 173 MB
 
-## Clover’s Great Escape — Cowtow
+## II · Clover’s Great Escape
 
-A 16-second scene from the Cowgirl encounter. “Cowtow… or I’ll turn you into cornbread.” Clover answers the only way she knows how, and the dialogue gives way to the boss fight.
+**Cowtow** · “Cowtow… or I’ll turn you into cornbread.” The Cowgirl’s threat gives way to a boss fight. [Download the 16-second clip](https://github.com/paddyws/Game-Narrative-Portfolio/releases/download/studio-showcase/Clovers-Great-Escape-Cowtow.mp4) · 1.46 MB
 
-[Download the Cowgirl clip](https://github.com/paddyws/Game-Narrative-Portfolio/releases/download/studio-showcase/Clovers-Great-Escape-Cowtow.mp4) · 1.46 MB<br>
-[Play Clover’s Great Escape](https://paddyws.github.io/Clovers-Great-Escape/)
+**The Mystic Cow** · A stranger has been waiting for Clover longer than she can remember. She brings a 44-leaf clover. [Watch the remastered scene](https://paddyws.github.io/Clovers-Great-Escape/portfolio/mystic-cow-remastered.mp4) · 0:32
 
-## Clover’s Great Escape — Two Endings
+**Two endings** · After the fight, Clover can stay to be milked or walk away. The player chooses between “Mooooo” and “Noooooo.”
 
-“Is this free range?” A short branching dialogue sample: after the boss fight, Clover can stay to be milked or walk away. The same prompt leads to two different endings.
+[Read the dialogue and both branches](Clover-Writing-Sample.md) · [Play Clover’s Great Escape](https://paddyws.github.io/Clovers-Great-Escape/)
 
-[Read the dialogue and both branches](Clover-Writing-Sample.md)
+## III · Headhunters — Shamanic Cardgame
 
-## Headhunters — Shamanic Cardgame
+[Browse all 311 card designs](https://paddyws.github.io/Clovers-Great-Escape/Headhunters/#collection) · 69 heroes, 132 items, and 110 spells
 
-Featured cards: [Cetus, the Ocean Wizard](cards/cetus.svg), [Shaman’s Staff](cards/shamans-staff.svg), [Cold Salmon](cards/cold-salmon.svg), and [Gold Rush](cards/gold-rush.svg).
+[Cetus, the Ocean Wizard](cards/cetus.svg) · [Shaman’s Staff](cards/shamans-staff.svg) · [Cold Salmon](cards/cold-salmon.svg) · [Gold Rush](cards/gold-rush.svg)
 
-[Browse all 311 card designs](https://paddyws.github.io/Clovers-Great-Escape/Headhunters/#collection)
+---
 
-[View the videos on the release page](https://github.com/paddyws/Game-Narrative-Portfolio/releases/tag/studio-showcase)
+[Original video downloads](https://github.com/paddyws/Game-Narrative-Portfolio/releases/tag/studio-showcase)
