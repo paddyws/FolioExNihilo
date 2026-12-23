@@ -251,6 +251,40 @@
       gl.drawElements(gl.TRIANGLES,triangles.length,gl.UNSIGNED_SHORT,0);
     };
   }
+  // Two passes bend the painted strokes when WebGL is unavailable.
+  function canvasSpirit(sky){
+    const veil=sheet(1536,768),tmp=sheet(900,630);
+    const g=veil.getContext('2d'),h=tmp.getContext('2d');
+    veil.className='scene';
+    veil.setAttribute('aria-hidden','true');
+    sky.after(veil);
+    const mask=sheet(900,630),m=mask.getContext('2d');
+    m.translate(450,310);m.scale(1.38,1);
+    const fade=m.createRadialGradient(0,0,142,0,0,308);
+    fade.addColorStop(0,'black');fade.addColorStop(1,'transparent');
+    m.fillStyle=fade;m.fillRect(-330,-310,660,630);
+    let last=-1;
+    return time=>{
+      if(time-last<.044)return;
+      last=time;
+      const t=time*1.09+.14*sin(time*.72);
+      h.clearRect(0,0,900,630);
+      for(let y=0;y<630;y+=2){
+        const w=900*(1+.082*sin(t-y*.003)+.023*sin(y*.038-t*1.7));
+        h.drawImage(scene,636,138+y,900,2,450-w/2+4*sin(t+y*.024),y,w,2);
+      }
+      g.clearRect(636,138,900,630);
+      for(let x=0;x<900;x+=2){
+        const d=Math.abs(x-450);
+        const stretch=.058*sin(t+.014*d)+.026*sin(.052*d-1.8*t);
+        const shift=6*sin(d*.033-t*1.5)-7*sin(t);
+        g.drawImage(tmp,x,0,2,630,636+x,138+shift-212*stretch,2,630*(1+stretch));
+      }
+      g.globalCompositeOperation='destination-in';
+      g.drawImage(mask,636,138);
+      g.globalCompositeOperation='source-over';
+    };
+  }
   function run(){
     const sky=sheet(1536,768);sky.className='scene';sky.setAttribute('aria-hidden','true');
     const rock=layer(scene,sky), gold=layer(frieze,people);
@@ -298,7 +332,9 @@
         const dt=min(100,now-last)/1000;
         clock+=dt;elapsed+=dt;last=now;
         if(breathe===undefined){
-          try{breathe=spirit(sky)||null}
+          try{breathe=spirit(sky)}
+          catch(error){console.warn('Using Canvas for mural',error)}
+          try{if(!breathe)breathe=canvasSpirit(sky)}
           catch(error){breathe=null;console.warn('Face animation unavailable',error)}
         }
         if(breathe)breathe(elapsed);
