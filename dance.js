@@ -152,11 +152,9 @@
       });
     });
   }
-  // Deform the painted face in mural coordinates so every responsive crop
-  // stays aligned. The texture is uploaded once. Only the mesh moves.
-  function spirit(sky){
+  function accelerated(sky,field){
     const veil=sheet(1536,768);
-    veil.className='scene';
+    veil.className='scene';veil.dataset.motion='contours';
     veil.setAttribute('aria-hidden','true');
     const gl=veil.getContext('webgl',{antialias:false,depth:false});
     if(!gl)return;
@@ -172,60 +170,33 @@
     compile(gl.VERTEX_SHADER,`
       attribute vec2 point;
       uniform float time;
-      varying mediump vec2 uv;
-      varying mediump float opacity;
-      varying mediump float glow;
+      varying highp vec2 uv;
+      attribute vec4 bend;
       void main(){
         vec2 size=vec2(1536.,768.);
-        uv=point/size;
-        vec2 p=point-vec2(1086.,350.);
-        float x=abs(p.x), y=p.y;
-        // Follow the rising antler branches and avoid the animal vignettes.
-        float edge=point.y+0.29*x;
-        float mask=smoothstep(136.,220.,edge)*(1.-smoothstep(330.,462.,x));
-        mask*=1.-smoothstep(706.,768.,point.y);
-        mask*=1.-smoothstep(170.,265.,-p.x)*(1.-smoothstep(350.,440.,point.y));
-        mask*=1.-smoothstep(215.,330.,x)*(1.-smoothstep(160.,238.,point.y));
-        opacity=smoothstep(0.,0.18,mask);
-        float t=time*1.06+0.18*sin(time*0.72);
-        float breath=sin(t-y*.0025)+.16*sin(2.*t-.6);
-        float r=length(p*vec2(1.,.78));
-        float ripple=sin(.049*r-2.25*t+.55*sin(.037*y+t));
-        float mane=smoothstep(22.,172.,y);
-        float side=smoothstep(0.,102.,x);
-        float strand=.065*x+.018*y+1.4*sin(y*.029-t*.79);
-        vec2 drift=p*vec2(.061,.039)*breath;
-        drift+=p/max(r,45.)*(3.7*ripple);
-        drift.x+=sign(p.x)*side*(4.8*sin(.038*y-1.42*t+x*.019)
-                 +mane*5.6*sin(strand+t));
-        drift.y+=-5.8*sin(t+.5)+mane*(10.*sin(strand-1.24*t)
-                 +5.5*sin(x*.034+y*.044-2.*t));
-        // Keep the gaze aligned with the flying spark.
-        float eye=1.-smoothstep(12.,82.,length(vec2(x-110.,y+6.)));
-        vec2 pos=point+mask*drift*(1.-.73*eye);
-        glow=eye*(.14+.14*sin(t+.72))+.045*mask*ripple;
-        gl_Position=vec4((pos/size*2.-1.)*vec2(1.,-1.),0.,1.);
+        float t=.91*time+.16*sin(.73*time);
+        vec2 offset=bend.xz*sin(t)-bend.yw*cos(t);
+        uv=(point-offset)/size;
+        gl_Position=vec4((point/size*2.-1.)*vec2(1.,-1.),0.,1.);
       }`);
     compile(gl.FRAGMENT_SHADER,`
-      precision mediump float;
+      precision highp float;
       uniform sampler2D pigment;
-      varying mediump vec2 uv;
-      varying mediump float opacity;
-      varying mediump float glow;
+      varying highp vec2 uv;
       void main(){
-        vec3 color=texture2D(pigment,uv).rgb*(1.+glow);
-        gl_FragColor=vec4(color*opacity,opacity);
+        gl_FragColor=texture2D(pigment,uv);
       }`);
     gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     const vertices=[],triangles=[];
-    const columns=153;
-    for(let row=0;row<=118;row++){
+    const columns=103;
+    for(let row=0;row<=78;row++){
       for(let col=0;col<columns;col++){
         const i=row*columns+col;
-        vertices.push(624+6*col,60+6*row);
-        if(row&&col)triangles.push(i-columns-1,i-columns,i,i-columns-1,i,i-1);
+        vertices.push(678+8*col,144+8*row);
+        if(row&&col&&[i-columns-1,i-columns,i-1,i].some(n=>field[4*n]||field[4*n+2]))
+          triangles.push(i-columns-1,i-columns,i,i-columns-1,i,i-1);
       }
     }
     function upload(target,data){
@@ -237,6 +208,10 @@
     const point=gl.getAttribLocation(program,'point');
     gl.enableVertexAttribArray(point);
     gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+    upload(gl.ARRAY_BUFFER,field);
+    const bend=gl.getAttribLocation(program,'bend');
+    gl.enableVertexAttribArray(bend);
+    gl.vertexAttribPointer(bend,4,gl.FLOAT,false,0,0);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
     for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])
@@ -251,38 +226,92 @@
       gl.drawElements(gl.TRIANGLES,triangles.length,gl.UNSIGNED_SHORT,0);
     };
   }
-  // Two passes bend the painted strokes when WebGL is unavailable.
-  function canvasSpirit(sky){
-    const veil=sheet(1536,768),tmp=sheet(900,630);
-    const g=veil.getContext('2d'),h=tmp.getContext('2d');
+  // Read the direction of the brushwork once from the original pigment.
+  // Each grid point stores two phases of a small local displacement.
+  function spirit(sky){
+    const veil=sheet(1536,768),g=veil.getContext('2d',{willReadFrequently:true});
     veil.className='scene';
     veil.setAttribute('aria-hidden','true');
+    veil.dataset.motion='contours';
+    const left=678,top=144,w=816,h=624,step=8,stride=w/step+1;
+    g.drawImage(scene,0,0);
+    const src=g.getImageData(left,top,w,h).data;
+    g.clearRect(0,0,1536,768);
+    const out=g.createImageData(w,h),dst=out.data;
+    const count=stride*(h/step+1),field=new Float32Array(count*4);
+    const dx=new Float32Array(count),dy=new Float32Array(count);
+    const ink=new Float32Array(w*h);
+    for(let i=0;i<ink.length;i++)ink[i]=max(0,src[i*4+1]-src[i*4]);
+    for(let y=0;y<=h;y+=step)for(let x=0;x<=w;x+=step){
+      const u=x-w/2,a=Math.abs(u),side=Math.sign(u);
+      const mask=ease(min(x,w-x,y,h-y)/56)*ease((y+.27*a-16)/74)
+        *(1-ease((a-174)/92)*(1-ease((y-207)/88)))
+        *ease((Math.hypot(a-110,y-200)-31)/50)
+        *ease((Math.hypot(a*.79,y-375)-27)/46)
+        *ease((Math.hypot(a*.52,y-432)-23)/35);
+      if(!mask)continue;
+      // Structure tensor over a soft window. The weak gradient axis runs
+      // along the stroke. Opposite edges expand in opposite directions.
+      let xx=0,xy=0,yy=0,nx=0,ny=0;
+      for(let j=-16;j<=16;j+=2)for(let i=-16;i<=16;i+=2){
+        if(x+i<3||x+i>=w-3||y+j<3||y+j>=h-3)continue;
+        const k=(y+j)*w+x+i,b=1-(i*i+j*j)/289;
+        if(b<=0)continue;
+        const vx=ink[k+3]-ink[k-3],vy=ink[k+3*w]-ink[k-3*w];
+        xx+=b*vx*vx;xy+=b*vx*vy;yy+=b*vy*vy;
+        nx+=b*b*vx;ny+=b*b*vy;
+      }
+      const delta=Math.hypot(xx-yy,2*xy),den=xx+yy+32000;
+      const horizontal=-side*(.88-.65*ease((y-275)/100));
+      const vertical=.48+.52*ease((y-125)/145);
+      const slideX=((delta+yy-xx)*horizontal-2*xy*vertical)/(2*den);
+      const slideY=((delta+xx-yy)*vertical-2*xy*horizontal)/(2*den);
+      const phase=.010*y-.006*a+.35*sin(.024*a+.012*y)+.0008*u;
+      const flow=mask*(4.8+2.4*ease((y-230)/170));
+      const swell=mask*1.65/(1100+Math.hypot(nx,ny));
+      const k=4*(y/step*stride+x/step);
+      field[k]=flow*slideX*cos(phase)+swell*nx*cos(phase+.95);
+      field[k+1]=flow*slideX*sin(phase)+swell*nx*sin(phase+.95);
+      field[k+2]=flow*slideY*cos(phase)+swell*ny*cos(phase+.95);
+      field[k+3]=flow*slideY*sin(phase)+swell*ny*sin(phase+.95);
+    }
+    try{
+      const draw=accelerated(sky,field);
+      if(draw)return draw;
+    }catch(error){console.warn('Using Canvas for pigment flow',error)}
+    // Leave unrelated parts transparent so the animals can still move.
+    const cells=[];
+    for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step){
+      const i=y/step*stride+x/step;
+      if([i,i+1,i+stride,i+stride+1].some(n=>field[4*n]||field[4*n+2]))
+        cells.push({x,y,i});
+    }
     sky.after(veil);
-    const mask=sheet(900,630),m=mask.getContext('2d');
-    m.translate(450,310);m.scale(1.38,1);
-    const fade=m.createRadialGradient(0,0,142,0,0,308);
-    fade.addColorStop(0,'black');fade.addColorStop(1,'transparent');
-    m.fillStyle=fade;m.fillRect(-330,-310,660,630);
-    let last=-1;
-    return time=>{
-      if(time-last<.044)return;
-      last=time;
-      const t=time*1.09+.14*sin(time*.72);
-      h.clearRect(0,0,900,630);
-      for(let y=0;y<630;y+=2){
-        const w=900*(1+.082*sin(t-y*.003)+.023*sin(y*.038-t*1.7));
-        h.drawImage(scene,636,138+y,900,2,450-w/2+4*sin(t+y*.024),y,w,2);
+    return seconds=>{
+      const t=.91*seconds+.16*sin(.73*seconds),s=sin(t),c=cos(t);
+      for(let n=0;n<count;n++){
+        dx[n]=field[4*n]*s-field[4*n+1]*c;
+        dy[n]=field[4*n+2]*s-field[4*n+3]*c;
       }
-      g.clearRect(636,138,900,630);
-      for(let x=0;x<900;x+=2){
-        const d=Math.abs(x-450);
-        const stretch=.058*sin(t+.014*d)+.026*sin(.052*d-1.8*t);
-        const shift=6*sin(d*.033-t*1.5)-7*sin(t);
-        g.drawImage(tmp,x,0,2,630,636+x,138+shift-212*stretch,2,630*(1+stretch));
+      // Interpolate between nearby directions and sample the unchanged
+      // original each frame so there is no cumulative blur.
+      for(const {x,y,i} of cells)for(let j=0;j<step;j++){
+        const f=j/step,r=1-f;
+        const ax=dx[i]*r+dx[i+stride]*f,ay=dy[i]*r+dy[i+stride]*f;
+        const bx=(dx[i+1]*r+dx[i+stride+1]*f-ax)/step;
+        const by=(dy[i+1]*r+dy[i+stride+1]*f-ay)/step;
+        for(let q=0;q<step;q++){
+          const X=min(w-1.001,max(0,x+q-ax-q*bx)),Y=min(h-1.001,max(0,y+j-ay-q*by));
+          const ix=X|0,iy=Y|0,fx=X-ix,fy=Y-iy;
+          const p=4*(iy*w+ix),d=4*((y+j)*w+x+q);
+          for(let k=0;k<3;k++){
+            const l=p+k,b=l+4*w;
+            dst[d+k]=(src[l]*(1-fx)+src[l+4]*fx)*(1-fy)+(src[b]*(1-fx)+src[b+4]*fx)*fy;
+          }
+          dst[d+3]=255;
+        }
       }
-      g.globalCompositeOperation='destination-in';
-      g.drawImage(mask,636,138);
-      g.globalCompositeOperation='source-over';
+      g.putImageData(out,left,top);
     };
   }
   function run(){
@@ -333,8 +362,6 @@
         clock+=dt;elapsed+=dt;last=now;
         if(breathe===undefined){
           try{breathe=spirit(sky)}
-          catch(error){console.warn('Using Canvas for mural',error)}
-          try{if(!breathe)breathe=canvasSpirit(sky)}
           catch(error){breathe=null;console.warn('Face animation unavailable',error)}
         }
         if(breathe)breathe(elapsed);
