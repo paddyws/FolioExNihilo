@@ -152,6 +152,105 @@
       });
     });
   }
+  // Deform the painted face in mural coordinates so every responsive crop
+  // stays aligned. The texture is uploaded once. Only the mesh moves.
+  function spirit(sky){
+    const veil=sheet(1536,768);
+    veil.className='scene';
+    veil.setAttribute('aria-hidden','true');
+    const gl=veil.getContext('webgl',{antialias:false,depth:false});
+    if(!gl)return;
+    const program=gl.createProgram();
+    function compile(type,source){
+      const shader=gl.createShader(type);
+      gl.shaderSource(shader,source);
+      gl.compileShader(shader);
+      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(program,shader);
+      gl.deleteShader(shader);
+    }
+    compile(gl.VERTEX_SHADER,`
+      attribute vec2 point;
+      uniform float time;
+      varying mediump vec2 uv;
+      varying mediump float opacity;
+      varying mediump float glow;
+      void main(){
+        vec2 size=vec2(1536.,768.);
+        uv=point/size;
+        vec2 p=point-vec2(1086.,350.);
+        float x=abs(p.x), y=p.y;
+        // Follow the rising antler branches and avoid the animal vignettes.
+        float edge=point.y+0.29*x;
+        float mask=smoothstep(136.,220.,edge)*(1.-smoothstep(330.,462.,x));
+        mask*=1.-smoothstep(706.,768.,point.y);
+        mask*=1.-smoothstep(170.,265.,-p.x)*(1.-smoothstep(350.,440.,point.y));
+        mask*=1.-smoothstep(215.,330.,x)*(1.-smoothstep(160.,238.,point.y));
+        opacity=smoothstep(0.,0.18,mask);
+        float t=time*1.06+0.18*sin(time*0.72);
+        float breath=sin(t-y*.0025)+.16*sin(2.*t-.6);
+        float r=length(p*vec2(1.,.78));
+        float ripple=sin(.049*r-2.25*t+.55*sin(.037*y+t));
+        float mane=smoothstep(22.,172.,y);
+        float side=smoothstep(0.,102.,x);
+        float strand=.065*x+.018*y+1.4*sin(y*.029-t*.79);
+        vec2 drift=p*vec2(.061,.039)*breath;
+        drift+=p/max(r,45.)*(3.7*ripple);
+        drift.x+=sign(p.x)*side*(4.8*sin(.038*y-1.42*t+x*.019)
+                 +mane*5.6*sin(strand+t));
+        drift.y+=-5.8*sin(t+.5)+mane*(10.*sin(strand-1.24*t)
+                 +5.5*sin(x*.034+y*.044-2.*t));
+        // Keep the gaze aligned with the flying spark.
+        float eye=1.-smoothstep(12.,82.,length(vec2(x-110.,y+6.)));
+        vec2 pos=point+mask*drift*(1.-.73*eye);
+        glow=eye*(.14+.14*sin(t+.72))+.045*mask*ripple;
+        gl_Position=vec4((pos/size*2.-1.)*vec2(1.,-1.),0.,1.);
+      }`);
+    compile(gl.FRAGMENT_SHADER,`
+      precision mediump float;
+      uniform sampler2D pigment;
+      varying mediump vec2 uv;
+      varying mediump float opacity;
+      varying mediump float glow;
+      void main(){
+        vec3 color=texture2D(pigment,uv).rgb*(1.+glow);
+        gl_FragColor=vec4(color*opacity,opacity);
+      }`);
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const vertices=[],triangles=[];
+    const columns=153;
+    for(let row=0;row<=118;row++){
+      for(let col=0;col<columns;col++){
+        const i=row*columns+col;
+        vertices.push(624+6*col,60+6*row);
+        if(row&&col)triangles.push(i-columns-1,i-columns,i,i-columns-1,i,i-1);
+      }
+    }
+    function upload(target,data){
+      gl.bindBuffer(target,gl.createBuffer());
+      gl.bufferData(target,data,gl.STATIC_DRAW);
+    }
+    upload(gl.ARRAY_BUFFER,new Float32Array(vertices));
+    upload(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(triangles));
+    const point=gl.getAttribLocation(program,'point');
+    gl.enableVertexAttribArray(point);
+    gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])
+      gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,scene);
+    const time=gl.getUniformLocation(program,'time');
+    veil.addEventListener('webglcontextlost',()=>veil.remove());
+    sky.after(veil);
+    return seconds=>{
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(time,seconds);
+      gl.drawElements(gl.TRIANGLES,triangles.length,gl.UNSIGNED_SHORT,0);
+    };
+  }
   function run(){
     const sky=sheet(1536,768);sky.className='scene';sky.setAttribute('aria-hidden','true');
     const rock=layer(scene,sky), gold=layer(frieze,people);
@@ -192,10 +291,17 @@
       for(const [,id,start,length] of cues)wall.actors[id]((clock-start)/length,wall.ctx);
       wall.dirty=cues.length>0;
     }
+    let elapsed=0,breathe;
     function tick(now){
       if(!last)last=now;
       if(now-last>=31){
-        clock+=min(100,now-last)/1000;last=now;
+        const dt=min(100,now-last)/1000;
+        clock+=dt;elapsed+=dt;last=now;
+        if(breathe===undefined){
+          try{breathe=spirit(sky)||null}
+          catch(error){breathe=null;console.warn('Face animation unavailable',error)}
+        }
+        if(breathe)breathe(elapsed);
         const story=tales[index];
         const live=story.filter(([,id,start,len])=>clock>start&&clock<start+len);
         for(const wall of [rock,gold])paint(wall,live.filter(c=>c[0]===wall));
